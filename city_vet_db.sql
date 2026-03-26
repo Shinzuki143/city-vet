@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Feb 20, 2026 at 09:22 PM
+-- Generation Time: Mar 16, 2026 at 04:36 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -43,7 +43,12 @@ CREATE TABLE `appointments` (
 --
 
 INSERT INTO `appointments` (`Appointment_ID`, `Owner_ID`, `Pet_ID`, `Service_ID`, `Vet_ID`, `Appointment_Date`, `Status`, `Notes`) VALUES
-(1, 1, 1, 5, NULL, '2026-02-18 09:48:00', 'Confirmed', 'Walk-in Booking');
+(1, 1, 1, 5, NULL, '2026-02-18 09:48:00', 'Confirmed', 'Walk-in Booking'),
+(2, 1, 33, 2, NULL, '2026-02-28 00:00:00', 'Pending', NULL),
+(3, 1, 33, 2, NULL, '2026-02-28 00:00:00', 'Pending', NULL),
+(4, 1, 3, 2, NULL, '2026-03-02 00:00:00', 'Pending', NULL),
+(5, 1, 2, 2, NULL, '2026-02-27 00:00:00', 'Pending', NULL),
+(6, 1, 3, 2, NULL, '2026-03-03 00:00:00', 'Pending', NULL);
 
 -- --------------------------------------------------------
 
@@ -69,7 +74,27 @@ INSERT INTO `breeds` (`Breed_ID`, `Species_ID`, `Breed_Name`, `Status`) VALUES
 (4, 1, 'Bulldog', 'active'),
 (5, 1, 'Husky', 'active'),
 (6, 2, 'Siamese', 'active'),
-(7, 2, 'Persian', 'active');
+(7, 2, 'Persian', 'active'),
+(8, 3, 'bisaya', 'active');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `consultations`
+--
+
+CREATE TABLE `consultations` (
+  `Consultation_ID` int(11) NOT NULL,
+  `Owner_ID` int(11) NOT NULL,
+  `Pet_ID` int(11) NOT NULL,
+  `Vet_ID` int(11) DEFAULT NULL,
+  `Subject` varchar(255) NOT NULL,
+  `Concern_Description` text NOT NULL,
+  `Status` enum('Pending','Approved','Declined','Completed') DEFAULT 'Pending',
+  `Meeting_Link` varchar(255) DEFAULT NULL,
+  `Consultation_Date` datetime DEFAULT NULL,
+  `Created_At` datetime DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 -- --------------------------------------------------------
 
@@ -153,25 +178,6 @@ CREATE TABLE `notifications` (
 -- --------------------------------------------------------
 
 --
--- Table structure for table `online_consultations`
---
-
-CREATE TABLE `online_consultations` (
-  `Consultation_ID` int(11) NOT NULL,
-  `Owner_ID` int(11) NOT NULL,
-  `Pet_ID` int(11) NOT NULL,
-  `Vet_ID` int(11) DEFAULT NULL,
-  `Subject` varchar(255) NOT NULL,
-  `Concern_Description` text NOT NULL,
-  `Status` enum('Pending','Approved','Declined','Completed') DEFAULT 'Pending',
-  `Meeting_Link` varchar(255) DEFAULT NULL,
-  `Consultation_Date` datetime DEFAULT NULL,
-  `Created_At` datetime DEFAULT current_timestamp()
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
-
--- --------------------------------------------------------
-
---
 -- Table structure for table `owners`
 --
 
@@ -193,7 +199,9 @@ CREATE TABLE `owners` (
 INSERT INTO `owners` (`Owner_ID`, `User_ID`, `First_name`, `Last_name`, `Contact_number`, `Address`, `Status`, `Registration_Date`) VALUES
 (1, 4, 'admin', 'admin', '56952626566', 'lapasan, Carmen', 'active', '2026-02-14 09:42:01'),
 (2, 6, 'John Angelo', 'Manzano', '09867541354', 'phinma coc, Carmen', 'active', '2026-02-14 09:46:56'),
-(3, 7, 'asdas', 'asdasd', 'asdas', 'asdsad, Carmen', 'active', '2026-02-14 10:03:11');
+(3, 7, 'asdas', 'asdasd', 'asdas', 'asdsad, Carmen', 'active', '2026-02-14 10:03:11'),
+(4, 8, 'john carlo', 'DELIG', '09279001612', 'ZONE 8, Kauswagan', 'active', '2026-02-21 13:06:24'),
+(5, 9, 'Torion', 'Jezreel', '65995', 'lapasan, Kauswagan', 'active', '2026-02-21 13:10:57');
 
 -- --------------------------------------------------------
 
@@ -211,26 +219,31 @@ CREATE TABLE `pets` (
   `Birthdate` date DEFAULT NULL,
   `Weight` decimal(5,2) DEFAULT NULL,
   `Color_Markings` varchar(100) DEFAULT NULL,
-  `Status` enum('active','deceased','transferred','archived') DEFAULT 'active'
+  `Status` enum('active','deceased','transferred','archived') DEFAULT 'active',
+  `Profile_Pic` varchar(255) DEFAULT NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
 --
 -- Dumping data for table `pets`
 --
 
-INSERT INTO `pets` (`Pet_ID`, `Owner_ID`, `Name`, `Species_ID`, `Breed_ID`, `Gender`, `Birthdate`, `Weight`, `Color_Markings`, `Status`) VALUES
-(1, 2, 'Pongpong', 1, 1, 'Male', '2026-02-27', 12.00, '12', 'active'),
-(2, 2, 'Hunky', 1, 1, 'Male', '2026-02-10', 23.00, 'Dirty White', 'active'),
-(3, 2, 'Lowky', 1, 1, 'Male', '2026-02-04', 5.00, 'Black and white', 'active'),
-(13, 1, 'Hunky', 1, 1, 'Male', '2026-03-06', 23.00, '23', 'active'),
-(15, 3, 'otot', 1, 1, 'Male', '2026-02-03', 2.00, 'telapia', 'archived'),
-(17, 3, 'Kekai', 1, 1, 'Male', '2026-02-03', 2.00, 'telapia', 'archived'),
-(21, 3, 'Kekai', 1, 1, 'Male', '0000-00-00', 0.00, '', 'archived'),
-(22, 3, 'ds', 1, 1, 'Female', '0000-00-00', 0.00, '', 'archived'),
-(23, 3, 'weqw', 1, 2, 'Male', '0000-00-00', 0.00, '', 'archived'),
-(27, 3, 'kokok', 2, 3, 'Female', '2026-02-03', 2.00, 'telapia', 'archived'),
-(28, 1, 'doggy', 1, 2, 'Female', '2026-02-03', 12.00, 'white', 'active'),
-(29, 3, 'Iring', 2, 6, 'Female', '2026-02-01', 12.00, 'orange and grey', 'active');
+INSERT INTO `pets` (`Pet_ID`, `Owner_ID`, `Name`, `Species_ID`, `Breed_ID`, `Gender`, `Birthdate`, `Weight`, `Color_Markings`, `Status`, `Profile_Pic`) VALUES
+(1, 2, 'Pongpong', 1, 1, 'Male', '2026-02-27', 12.00, '12', 'active', '69a093cbd7fa6.jpg'),
+(2, 2, 'Hunky', 1, 1, 'Male', '2026-02-10', 23.00, 'Dirty White', 'active', NULL),
+(3, 2, 'Lowky', 1, 1, 'Male', '2026-02-04', 5.00, 'Black and white', 'active', NULL),
+(13, 1, 'Hunky', 1, 1, 'Male', '2026-03-06', 23.00, '23', 'active', NULL),
+(15, 3, 'otot', 1, 1, 'Male', '2026-02-03', 2.00, 'telapia', 'archived', NULL),
+(17, 3, 'Kekai', 1, 1, 'Male', '2026-02-03', 2.00, 'telapia', 'archived', NULL),
+(21, 3, 'Kekai', 1, 1, 'Male', '0000-00-00', 0.00, '', 'archived', NULL),
+(22, 3, 'ds', 1, 1, 'Female', '0000-00-00', 0.00, '', 'archived', NULL),
+(23, 3, 'weqw', 1, 2, 'Male', '0000-00-00', 0.00, '', 'archived', NULL),
+(27, 3, 'kokok', 2, 3, 'Female', '2026-02-03', 2.00, 'telapia', 'archived', NULL),
+(28, 1, 'doggy', 1, 2, 'Female', '2026-02-03', 12.00, 'white', 'active', NULL),
+(29, 3, 'Iring', 2, 6, 'Female', '2026-02-01', 12.00, 'orange and grey', 'active', NULL),
+(30, 3, 'iro', 1, 1, 'Male', '2026-02-02', 4.00, 'black', 'active', NULL),
+(31, 2, 'blacky', 2, 3, 'Male', '2026-02-02', 3.00, 'black', 'active', NULL),
+(32, 4, 'kokok', 1, 1, 'Male', '2026-02-16', 4.00, 'telapia', 'active', NULL),
+(33, 5, 'iro', 1, 1, 'Male', '2026-02-12', 12.00, 'brown', 'active', NULL);
 
 -- --------------------------------------------------------
 
@@ -291,7 +304,7 @@ INSERT INTO `services` (`Service_ID`, `Category_ID`, `Service_Name`, `Price`, `S
 (2, 1, 'Online Consultation', 0.00, 'active'),
 (3, 2, 'Spay/Neuter (Cat)', 20.00, 'active'),
 (4, 2, 'Spay/Neuter (Dog)', 20.00, 'active'),
-(5, 3, 'Anti-Rabies Shot', 0.00, 'active'),
+(5, 3, 'Anti-Rabies Shot', 300.00, 'inactive'),
 (6, 3, 'Deworming', 0.00, 'active'),
 (7, 3, '5-in-1 Vaccine', 0.00, 'active');
 
@@ -334,7 +347,8 @@ CREATE TABLE `species` (
 
 INSERT INTO `species` (`Species_ID`, `Species_Name`, `Status`) VALUES
 (1, 'Dog', 'active'),
-(2, 'Cat', 'active');
+(2, 'Cat', 'active'),
+(3, 'sigbin', 'active');
 
 -- --------------------------------------------------------
 
@@ -386,7 +400,9 @@ INSERT INTO `users` (`User_ID`, `Role_ID`, `Username`, `Password_Hash`, `Email`,
 (4, 1, 'admin@gmail.com', '$2y$10$NRHk35Q5vvW/3R8U/s0xg.DnW6McDqwyQX8vkx3DLuL/FonhkOIE.', 'admin@gmail.com', '56952626566', 'active', '2026-02-14 09:42:01'),
 (5, 4, 'datu', '$2y$10$8lvjzvX78lUTSiS5DdN6JOdWRAjf8V7bRSAr7YP9azejL6ygDjoiC', 'datu@gmail.com', '0986754135', 'active', '2026-02-14 09:46:17'),
 (6, 3, 'manzano@gmail.com', '$2y$10$.a5bEBHn7b7Pm4hICFc2C.kDGjB8jyJhV4EYsViqiYzeYHj/Bd2L.', 'manzano@gmail.com', '09867541354', 'active', '2026-02-14 09:46:56'),
-(7, 3, 'asd@gmail.com', '$2y$10$bffVLiM9wNPc6GSWARGA4.0Xov9Blj2A/iKk92.3KEj9uD.jtcZLy', 'asd@gmail.com', 'asdas', 'active', '2026-02-14 10:03:11');
+(7, 3, 'asd@gmail.com', '$2y$10$bffVLiM9wNPc6GSWARGA4.0Xov9Blj2A/iKk92.3KEj9uD.jtcZLy', 'asd@gmail.com', 'asdas', 'active', '2026-02-14 10:03:11'),
+(8, 3, 'kjonosdl@gmail.com', '$2y$10$R822MdeEtBYQUUn7p2HD5utAtemTGTld0O9.SmOfipqydeUrS/iA.', 'kjonosdl@gmail.com', '09279001612', 'active', '2026-02-21 13:06:24'),
+(9, 3, 'jezreel@gmail.com', '$2y$10$SXbaOm/E267SgINveMGnTOAs0ycM7BAqspO3x3U.w8.8vCmdhK.Uq', 'jezreel@gmail.com', '65995', 'active', '2026-02-21 13:10:57');
 
 -- --------------------------------------------------------
 
@@ -439,6 +455,15 @@ ALTER TABLE `breeds`
   ADD KEY `Species_ID` (`Species_ID`);
 
 --
+-- Indexes for table `consultations`
+--
+ALTER TABLE `consultations`
+  ADD PRIMARY KEY (`Consultation_ID`),
+  ADD KEY `Owner_ID` (`Owner_ID`),
+  ADD KEY `Pet_ID` (`Pet_ID`),
+  ADD KEY `Vet_ID` (`Vet_ID`);
+
+--
 -- Indexes for table `diagnosis_master`
 --
 ALTER TABLE `diagnosis_master`
@@ -466,15 +491,6 @@ ALTER TABLE `medical_records`
 ALTER TABLE `notifications`
   ADD PRIMARY KEY (`Notification_ID`),
   ADD KEY `User_ID` (`User_ID`);
-
---
--- Indexes for table `online_consultations`
---
-ALTER TABLE `online_consultations`
-  ADD PRIMARY KEY (`Consultation_ID`),
-  ADD KEY `Owner_ID` (`Owner_ID`),
-  ADD KEY `Pet_ID` (`Pet_ID`),
-  ADD KEY `Vet_ID` (`Vet_ID`);
 
 --
 -- Indexes for table `owners`
@@ -566,13 +582,19 @@ ALTER TABLE `vet_availability`
 -- AUTO_INCREMENT for table `appointments`
 --
 ALTER TABLE `appointments`
-  MODIFY `Appointment_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+  MODIFY `Appointment_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
 
 --
 -- AUTO_INCREMENT for table `breeds`
 --
 ALTER TABLE `breeds`
-  MODIFY `Breed_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `Breed_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
+-- AUTO_INCREMENT for table `consultations`
+--
+ALTER TABLE `consultations`
+  MODIFY `Consultation_ID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
 -- AUTO_INCREMENT for table `diagnosis_master`
@@ -599,22 +621,16 @@ ALTER TABLE `notifications`
   MODIFY `Notification_ID` int(11) NOT NULL AUTO_INCREMENT;
 
 --
--- AUTO_INCREMENT for table `online_consultations`
---
-ALTER TABLE `online_consultations`
-  MODIFY `Consultation_ID` int(11) NOT NULL AUTO_INCREMENT;
-
---
 -- AUTO_INCREMENT for table `owners`
 --
 ALTER TABLE `owners`
-  MODIFY `Owner_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `Owner_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=6;
 
 --
 -- AUTO_INCREMENT for table `pets`
 --
 ALTER TABLE `pets`
-  MODIFY `Pet_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=30;
+  MODIFY `Pet_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=34;
 
 --
 -- AUTO_INCREMENT for table `pet_notes`
@@ -644,7 +660,7 @@ ALTER TABLE `service_categories`
 -- AUTO_INCREMENT for table `species`
 --
 ALTER TABLE `species`
-  MODIFY `Species_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+  MODIFY `Species_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
 
 --
 -- AUTO_INCREMENT for table `staff`
@@ -656,7 +672,7 @@ ALTER TABLE `staff`
 -- AUTO_INCREMENT for table `users`
 --
 ALTER TABLE `users`
-  MODIFY `User_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=8;
+  MODIFY `User_ID` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
 
 --
 -- AUTO_INCREMENT for table `vaccinations`
@@ -689,6 +705,14 @@ ALTER TABLE `breeds`
   ADD CONSTRAINT `breeds_ibfk_1` FOREIGN KEY (`Species_ID`) REFERENCES `species` (`Species_ID`);
 
 --
+-- Constraints for table `consultations`
+--
+ALTER TABLE `consultations`
+  ADD CONSTRAINT `consultations_ibfk_1` FOREIGN KEY (`Owner_ID`) REFERENCES `owners` (`Owner_ID`),
+  ADD CONSTRAINT `consultations_ibfk_2` FOREIGN KEY (`Pet_ID`) REFERENCES `pets` (`Pet_ID`),
+  ADD CONSTRAINT `consultations_ibfk_3` FOREIGN KEY (`Vet_ID`) REFERENCES `users` (`User_ID`);
+
+--
 -- Constraints for table `medical_records`
 --
 ALTER TABLE `medical_records`
@@ -701,14 +725,6 @@ ALTER TABLE `medical_records`
 --
 ALTER TABLE `notifications`
   ADD CONSTRAINT `notifications_ibfk_1` FOREIGN KEY (`User_ID`) REFERENCES `users` (`User_ID`);
-
---
--- Constraints for table `online_consultations`
---
-ALTER TABLE `online_consultations`
-  ADD CONSTRAINT `online_consultations_ibfk_1` FOREIGN KEY (`Owner_ID`) REFERENCES `owners` (`Owner_ID`),
-  ADD CONSTRAINT `online_consultations_ibfk_2` FOREIGN KEY (`Pet_ID`) REFERENCES `pets` (`Pet_ID`),
-  ADD CONSTRAINT `online_consultations_ibfk_3` FOREIGN KEY (`Vet_ID`) REFERENCES `users` (`User_ID`);
 
 --
 -- Constraints for table `owners`
